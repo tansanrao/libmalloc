@@ -284,6 +284,11 @@ _malloc_should_enable_xzone(malloc_config_input_t input,
 {
 	malloc_target_platform_t tp = input->mci_target_platform;
 
+	if (!CONFIG_XZONE_MALLOC) {
+		*reason_out = "not compiled in";
+		return false;
+	}
+
 	// These platforms mechanically can't support xzone malloc, so it is never
 	// enabled
 	if (!input->mci_arch_lp64) {

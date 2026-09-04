@@ -161,9 +161,9 @@ _Static_assert(sizeof(plat_map_exclaves_t) == sizeof(plat_map_t),
 # include <_liblibc/_error.h>
 #endif // !MALLOC_TARGET_EXCLAVES
 #include <os/overflow.h>
-#if !TARGET_OS_DRIVERKIT && !MALLOC_TARGET_EXCLAVES
+#if CONFIG_FEATUREFLAGS_SIMPLE
 # include <os/feature_private.h>
-#endif // !TARGET_OS_DRIVERKIT && !MALLOC_TARGET_EXCLAVES
+#endif // CONFIG_FEATUREFLAGS_SIMPLE
 #if !MALLOC_TARGET_EXCLAVES
 # include <os/tsd.h>
 #endif // !MALLOC_TARGET_EXCLAVES

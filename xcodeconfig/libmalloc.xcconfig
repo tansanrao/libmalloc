@@ -1,4 +1,4 @@
-#include "<DEVELOPER_DIR>/Makefiles/CoreOS/Xcode/BSD.xcconfig"
+#include "../../CoreOSMakefiles/Xcode/BSD.xcconfig"
 
 
 #include "libmalloc_common.xcconfig"

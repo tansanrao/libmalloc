@@ -3403,7 +3403,7 @@ malloc_zone_batch_free(malloc_zone_t *zone, void **to_be_freed, unsigned num)
 
 /*********  Functions for sanitization ************/
 
-#if TARGET_OS_OSX
+#if CONFIG_SANITIZER && TARGET_OS_OSX
 
 // Shadow memory helpers
 #define SHADOW_MEMORY_BASE (0x0000200000000000ull)
@@ -3467,7 +3467,7 @@ bool malloc_sanitizer_is_enabled(void)
 const struct malloc_sanitizer_poison *
 malloc_sanitizer_get_functions(void)
 {
-#if TARGET_OS_OSX
+#if CONFIG_SANITIZER && TARGET_OS_OSX
 	return sanitizer ? sanitizer : &sanitizer_fallback;
 #else
 	return sanitizer;
